@@ -42,7 +42,8 @@ const KitchenView = () => {
     const targetIndex = statusList.indexOf(targetStatus);
 
     if (targetIndex === currentIndex + 1) {
-      if (order.status === 'pending' && targetStatus === 'preparing') {
+      // Validation moved to PREPARING column instead of PENDING
+      if (order.status === 'preparing' && targetStatus === 'ready') {
         const allChecked = order.items.every(item => item.checked);
         if (!allChecked) {
           setShowValidationModal(true);

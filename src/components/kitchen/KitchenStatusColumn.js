@@ -29,8 +29,10 @@ export const KitchenStatusColumn = ({
       <div className="status-header">{statusLabels[status] || status.toUpperCase()}</div>
       <div className="card-container">
         {orders.filter(o => o.status === status).map(o => {
+          // Check if all items are checked - used for locking in PREPARING column
           const allChecked = o.items.every(item => item.checked);
-          const isLocked = status === 'pending' && !allChecked;
+          // Lock the card in PREPARING column if not all items are checked
+          const isLocked = status === 'preparing' && !allChecked;
 
           return (
             <div
@@ -73,7 +75,8 @@ export const KitchenStatusColumn = ({
                 </div>
               )}
 
-              {status === 'pending' ? (
+              {/* CHECKLIST MOVED TO PREPARING COLUMN */}
+              {status === 'preparing' ? (
                 <div className="checklist">
                   {o.items.map((item, idx) => (
                     <label key={idx} className="check-item">
